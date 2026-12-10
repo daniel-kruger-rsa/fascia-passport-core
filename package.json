@@ -1,0 +1,43 @@
+{
+  "name": "@fascia/passport-core",
+  "version": "0.2.0",
+  "description": "Claims, chains, the Fascia profile, presentations, revocation lists and sealed envelopes. Shared by phones and servers.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./envelope": "./src/envelope.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/daniel-kruger-rsa/fascia-passport-core.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "measure": "node scripts/measure.js",
+    "check": "node scripts/check-versions.js && node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@ipld/dag-cbor": "10.0.2",
+    "@noble/ciphers": "2.4.0",
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@scure/base": "2.4.0"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "esbuild": "0.25.12",
+    "iso-ucan": "2.0.0"
+  }
+}

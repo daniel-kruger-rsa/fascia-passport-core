@@ -1,0 +1,7 @@
+Fascia passport core (@fascia/passport-core)
+Copyright 2026 Daniel Kruger
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+The JSON Schemas in test/schemas are copied from the Fascia Identity contract
+(https://github.com/daniel-kruger-rsa/fascia-identity-contract), published under the MIT License.
