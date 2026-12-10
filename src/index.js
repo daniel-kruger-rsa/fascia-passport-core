@@ -7,3 +7,4 @@ export * from "./claims.js";
 export * from "./presentation.js";
 export * from "./revocation.js";
 export * from "./envelope.js";
+export * from "./disclosure.js";

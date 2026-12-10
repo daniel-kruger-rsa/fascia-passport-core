@@ -92,10 +92,18 @@
       "pattern": "^sha256-[A-Za-z0-9_-]{43}$",
       "description": "Optional: the published policy profile a computed credential, such as a Reputation Rating, was produced under."
     },
+    "sd": {
+      "type": "array",
+      "description": "Selective disclosure: SHA-256 digests, base64url, sorted, one per detail the member may choose to show. Each detail travels as a disclosure, base64url(JSON [salt, name, value]), in a presentation's fifth part. Added in 0.8.0.",
+      "minItems": 1,
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" }
+    },
+    "sd_alg": { "const": "sha-256", "description": "Present exactly when sd is. Added in 0.8.0." },
     "claims": {
       "type": "object",
-      "description": "What the credential says. 1 to 32 entries; names are snake_case; values are strings up to 500 characters, integers, booleans, or arrays of up to 20 of these. At most 2,048 bytes of canonical JSON.",
-      "minProperties": 1,
+      "description": "What the credential says in the clear. 1 to 32 entries, or none when sd holds the details; names are snake_case; values are strings up to 500 characters, integers, booleans, or arrays of up to 20 of these. At most 2,048 bytes of canonical JSON.",
       "maxProperties": 32,
       "propertyNames": {
         "pattern": "^[a-z][a-z0-9_]{0,39}$"

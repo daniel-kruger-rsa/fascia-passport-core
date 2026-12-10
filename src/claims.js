@@ -2,6 +2,7 @@
 // profile rules a verifier enforces on top of UCAN's own.
 import { decodeDelegation, encodeDelegation } from "./ucan.js";
 import { b64url, canonicalBytes, randomBytes, sha256 } from "./encoding.js";
+import { SD_ALG, sdProblem } from "./disclosure.js";
 
 export const DAY = 86_400;
 
@@ -65,10 +66,17 @@ export function credentialProblem(meta) {
   if (meta.ring !== undefined && ![1, 2, 3].includes(meta.ring)) return "ring";
   if (typeof meta.schema_hash !== "string" || !HASH_RE.test(meta.schema_hash)) return "schema_hash";
   if (meta.policy_hash !== undefined && (typeof meta.policy_hash !== "string" || !HASH_RE.test(meta.policy_hash))) return "policy_hash";
+  // Details signed as digests, each shown only when the member discloses it (disclosure.js). A
+  // credential may hold all its details that way, with no plain claims at all.
+  if (meta.sd !== undefined || meta.sd_alg !== undefined) {
+    if (meta.sd_alg !== SD_ALG) return "sd_alg";
+    const problem = sdProblem(meta.sd);
+    if (problem) return problem;
+  }
   const c = meta.claims;
   if (!c || typeof c !== "object" || Array.isArray(c)) return "claims";
   const entries = Object.entries(c);
-  if (entries.length === 0 || entries.length > 32) return "claims count";
+  if ((entries.length === 0 && meta.sd === undefined) || entries.length > 32) return "claims count";
   for (const [k, v] of entries) {
     if (!/^[a-z][a-z0-9_]{0,39}$/.test(k)) return `claim name ${k.slice(0, 40)}`;
     const ok = Array.isArray(v) ? v.length <= 20 && v.every(claimValue) : claimValue(v);
@@ -260,7 +268,7 @@ export async function checkChain(chain, presentingKey, registry, now) {
     standing: kind === "standing" ? last.meta.standing : undefined,
     credential:
       kind === "credential"
-        ? { schema: last.meta.schema, schemaHash: last.meta.schema_hash, claims: last.meta.claims, policyHash: last.meta.policy_hash, ring: last.meta.ring ?? 1 }
+        ? { schema: last.meta.schema, schemaHash: last.meta.schema_hash, claims: last.meta.claims, policyHash: last.meta.policy_hash, ring: last.meta.ring ?? 1, sd: last.meta.sd }
         : undefined,
     claimIds: links.map((l) => l.claimId),
     keys: [...keys],

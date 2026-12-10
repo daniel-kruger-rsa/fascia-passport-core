@@ -6,6 +6,8 @@ The rules of the Fascia passport, as JavaScript. It makes and checks:
 - the chains that link a claim back to its community;
 - the presentation a phone sends to a service;
 - revocation lists;
+- selective disclosure: a credential signs each detail on its own, and the member chooses which
+  details each presentation shows;
 - the sealed envelope: a message from one phone to another that the host carrying it cannot read.
 
 Phones and servers use the same code, so a card that one side makes is a card the other side
@@ -40,7 +42,7 @@ Bundled for a browser or React Native, minified, from `npm run measure`:
 
 | Entry point | Minified | Gzipped |
 | --- | --- | --- |
-| `@fascia/passport-core` | 129 KB | 46 KB |
+| `@fascia/passport-core` | 131 KB | 46 KB |
 | `@fascia/passport-core/envelope` | 72 KB | 28 KB |
 
 Five runtime dependencies, pinned to exact versions. With what they bring, there are seven
@@ -100,6 +102,7 @@ include:
 
 | Version | Commit | Tested on |
 | --- | --- | --- |
+| 0.3.0 | (published with the tag, on the release page) | Node 24 on Windows. Not yet run on a phone. |
 | 0.2.0 | `6fd02f461b00fc1c78fb4887b1b370a6031789fa` | Node 24 on Windows. Its code is the same as 0.1.0, which runs in the Fascia Community App on Android (Hermes). |
 
 `package.json` allows Node 20 and later, but only Node 24 has been tested.
