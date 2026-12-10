@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (10 December 2026)
 
 First public release, under Apache-2.0. Until now the package lived inside the private Fascia
 Identity repository as 0.1.0.
