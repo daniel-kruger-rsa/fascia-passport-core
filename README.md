@@ -102,7 +102,7 @@ include:
 
 | Version | Commit | Tested on |
 | --- | --- | --- |
-| 0.3.0 | (published with the tag, on the release page) | Node 24 on Windows. Not yet run on a phone. |
+| 0.3.0 | `34345370cf023c427bc0d956e4f9c88a7fd6f4a9` | Node 24 on Windows. Not yet run on a phone. |
 | 0.2.0 | `6fd02f461b00fc1c78fb4887b1b370a6031789fa` | Node 24 on Windows. Its code is the same as 0.1.0, which runs in the Fascia Community App on Android (Hermes). |
 
 `package.json` allows Node 20 and later, but only Node 24 has been tested.
