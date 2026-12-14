@@ -37,7 +37,9 @@ const CMD_FOR_TYPE = {
   locality: CMD.locality,
 };
 
-const ROLE_RANK = { member: 1, steward: 2, agent: 3 };
+// sender (0.4.0, fascia-design decision 38): may ask for a send grant and nothing else. It ranks
+// with member, so nothing a sender signs can widen into a steward's power.
+const ROLE_RANK = { member: 1, sender: 1, steward: 2, agent: 3 };
 export const MAX_DEPTH = 4;
 
 // Credentials. A credential card is a community's signed statement about a member, of a type
@@ -244,6 +246,7 @@ export async function checkChain(chain, presentingKey, registry, now) {
       if (!(l.meta.role in ROLE_RANK)) return fail("widens", "membership role");
       if (l.meta.role === "agent" && !(i === 0 && l.payload.aud === l.payload.iss)) return fail("widens", "agent role off the agent's own key");
       if (l.meta.role === "steward" && i !== 0) return fail("widens", "only the Community Agent names a steward");
+      if (l.meta.role === "sender" && i !== 0) return fail("widens", "only the Community Agent names a sender");
       if (![1, 2, 3].includes(l.meta.ring)) return fail("widens", "ring");
       role = l.meta.role;
       ring = l.meta.ring;
