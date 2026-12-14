@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.4.0 (14 December 2026)
+
+**A membership role, `sender`** (fascia-design decision 38): a card that lets its holder ask
+Identity for a send grant, and nothing else.
+
+- **Only the Community Agent names a sender**, as it names a steward: a sender card is the first
+  link of its chain. A steward's appointment cannot issue one (`widens`).
+- **It ranks with `member`.** A device or session link below a sender card may carry `member` or
+  `sender`, never `steward`. A sender cannot appoint, admit or issue: an issuer link still needs
+  `steward`.
+- `checkChain` returns `role: "sender"` for such a card.
+
+**Upgrade verifiers before anyone holds a sender card.** A 0.3.0 verifier refuses a sender card as
+`widens` ("membership role"). Nothing else changes for code written against 0.3.0.
+
 ## 0.3.0 (10 December 2026)
 
 **Selective disclosure**, decided 26 October 2026: a credential holds every detail its issuer vouches
